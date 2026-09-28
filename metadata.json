@@ -1,0 +1,6 @@
+{
+  "name": "Bangladeshi Pure Food E-Commerce",
+  "description": "Production-ready, lightweight PHP & MySQL e-commerce platform for Bangladeshi pure grocery and organic food items, deployable on Hostinger shared hosting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
