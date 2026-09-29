@@ -150,7 +150,7 @@ class CatalogController
         if (!$product || (!$isAdmin && ($product['status'] ?? '') !== 'active')) {
             http_response_code(404);
             $seoData = [
-                'title' => 'Product Not Found | Shuddho Bazar',
+                'title' => 'Product Not Found | Nafro BD',
                 'description' => 'The requested product is no longer available.',
                 'canonical' => SeoService::canonicalUrl('/product/' . urlencode($cleanSlug)),
                 'robots' => 'noindex, nofollow'
@@ -200,7 +200,7 @@ class CatalogController
         if (!$category || (int)($category['is_active'] ?? 1) !== 1) {
             http_response_code(404);
             $seoData = [
-                'title' => 'Category Not Found | Shuddho Bazar',
+                'title' => 'Category Not Found | Nafro BD',
                 'description' => 'The requested category does not exist.',
                 'canonical' => SeoService::canonicalUrl('/category/' . urlencode($cleanSlug)),
                 'robots' => 'noindex, nofollow'
@@ -266,7 +266,7 @@ class CatalogController
         if (!$brand || (int)($brand['is_active'] ?? 1) !== 1) {
             http_response_code(404);
             $seoData = [
-                'title' => 'Brand Not Found | Shuddho Bazar',
+                'title' => 'Brand Not Found | Nafro BD',
                 'description' => 'The requested brand does not exist.',
                 'canonical' => SeoService::canonicalUrl('/brand/' . urlencode($cleanSlug)),
                 'robots' => 'noindex, nofollow'

@@ -303,15 +303,15 @@ require dirname(__DIR__) . '/layouts/header.php';
                         <div style="background: #ffffff; color: #202124; padding: 14px; border-radius: 8px; border: 1px solid #dfe1e5; font-family: arial, sans-serif; font-size: 13px;">
                             <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 2px;">
                                 <div style="width: 14px; height: 14px; border-radius: 50%; background: #15803d; color: white; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: bold;">
-                                    SB
+                                    NF
                                 </div>
                                 <span style="font-size: 11px; color: #5f6368;" id="productPreviewUrl"><?= base_url('/product/' . e($product['slug'])) ?></span>
                             </div>
                             <div id="productPreviewTitle" style="color: #1a0dab; font-size: 15px; line-height: 1.3; font-weight: 500; cursor: pointer;">
-                                <?= e(!empty($product['seo_title']) ? $product['seo_title'] : $product['name'] . ' | Shuddho Bazar') ?>
+                                <?= e(!empty($product['seo_title']) ? $product['seo_title'] : $product['name'] . ' | Nafro BD') ?>
                             </div>
                             <div id="productPreviewDesc" style="color: #4d5156; font-size: 12px; line-height: 1.4; margin-top: 3px;">
-                                <?= e(!empty($product['seo_description']) ? $product['seo_description'] : ($product['short_description'] ?? '100% pure organic food product with fast delivery in Bangladesh.')) ?>
+                                <?= e(!empty($product['seo_description']) ? $product['seo_description'] : ($product['short_description'] ?? 'Pure food and craft product with fast delivery across Bangladesh.')) ?>
                             </div>
                         </div>
 
@@ -418,9 +418,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const descWarn = document.getElementById('prodDescWarn');
 
     function updateSeoPreview() {
-        const titleVal = seoTitleInput.value.trim() || (nameInput.value.trim() ? nameInput.value.trim() + ' | Shuddho Bazar' : 'Product Title | Shuddho Bazar');
+        const titleVal = seoTitleInput.value.trim() || (nameInput.value.trim() ? nameInput.value.trim() + ' | Nafro BD' : 'Product Title | Nafro BD');
         const slugVal = slugInput.value.trim() || 'product-slug';
-        const descVal = seoDescInput.value.trim() || shortDescInput.value.trim() || 'Experience 100% pure quality organic food item with fast delivery in Bangladesh.';
+        const descVal = seoDescInput.value.trim() || shortDescInput.value.trim() || 'Buy authentic pure food and traditional craft products online with fast delivery in Bangladesh.';
 
         if (previewTitle) previewTitle.textContent = titleVal;
         if (previewUrl) previewUrl.textContent = '<?= base_url('/product/') ?>' + slugVal;

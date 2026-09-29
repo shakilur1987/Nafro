@@ -1,12 +1,12 @@
 <?php
 /**
  * Customer Shopping Cart View
- * Shuddho Pure Food & Grocery E-Commerce Platform
+ * NafroBD E-Commerce Platform
  */
 use App\Services\SeoService;
 
-$siteName = SeoService::getSetting('site_name', 'Shuddho Bazar');
-$supportPhone = SeoService::getSetting('support_phone', '01700000000');
+$siteName = SeoService::getSetting('site_name', 'Nafro BD');
+$supportPhone = SeoService::getSetting('support_phone', '01553-777879');
 
 require __DIR__ . '/partials/header.php';
 ?>
@@ -489,12 +489,17 @@ require __DIR__ . '/partials/header.php';
 <!-- Cart Interactive Script for LocalStorage & Server Sync -->
 <script>
     (function() {
-        const CART_STORAGE_KEY = 'shuddho_cart_v1';
+        const CART_STORAGE_KEY = 'nafro_cart_v1';
         let currentZone = 'inside_dhaka';
 
         window.shuddhoCart = {
             getItems: function() {
                 try {
+                    const legacy = localStorage.getItem('shuddho_cart_v1');
+                    if (legacy && !localStorage.getItem(CART_STORAGE_KEY)) {
+                        localStorage.setItem(CART_STORAGE_KEY, legacy);
+                        localStorage.removeItem('shuddho_cart_v1');
+                    }
                     return JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
                 } catch(e) {
                     return [];

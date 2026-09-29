@@ -1,5 +1,5 @@
 -- ============================================================
--- SHUDDHO BAZAR - BANGLADESHI PURE FOOD E-COMMERCE DATABASE
+-- NAFROBD - BANGLADESHI PURE FOOD & TRADITIONAL CRAFTS E-COMMERCE DATABASE
 -- Complete Schema and Initial Seed Data
 -- Database Engine: InnoDB, Charset: utf8mb4_unicode_ci
 -- Target Environment: Hostinger Shared Hosting (MySQL 8.0+ / MariaDB 10.4+)
@@ -202,6 +202,7 @@ DROP TABLE IF EXISTS `orders`;
 CREATE TABLE `orders` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `order_number` VARCHAR(32) NOT NULL,
+  `order_token` VARCHAR(64) NOT NULL,
   `user_id` INT UNSIGNED NULL DEFAULT NULL,
   `customer_name` VARCHAR(120) NOT NULL,
   `customer_phone` VARCHAR(20) NOT NULL,
@@ -227,6 +228,7 @@ CREATE TABLE `orders` (
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_order_number` (`order_number`),
+  UNIQUE KEY `uk_order_token` (`order_token`),
   KEY `idx_order_user` (`user_id`),
   KEY `idx_order_status` (`order_status`),
   KEY `idx_order_payment_status` (`payment_status`),
@@ -347,10 +349,10 @@ CREATE TABLE `seo_settings` (
 -- Default administrator, sample food categories & settings
 -- ========================================================
 
--- Default Super Admin (Email: admin@shuddhobazar.com / Password: AdminPassword#2026)
+-- Default Super Admin (Email: admin@nafrobd.com / Password: AdminPassword#2026)
 -- Password hashed with PHP password_hash('AdminPassword#2026', PASSWORD_BCRYPT)
 INSERT INTO `admins` (`id`, `name`, `email`, `password_hash`, `role`, `status`) VALUES
-(1, 'Super Admin', 'admin@shuddhobazar.com', '$2y$10$tdZ3SZl89fYCc7kZYkUesuCEaqrPxAajdDi9Wc4VqMguLM7KiCa4K', 'super_admin', 'active')
+(1, 'Super Admin', 'admin@nafrobd.com', '$2y$10$tdZ3SZl89fYCc7kZYkUesuCEaqrPxAajdDi9Wc4VqMguLM7KiCa4K', 'super_admin', 'active')
 ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
 
 -- Core Bangladeshi Organic Food & Traditional Crafts Categories for Nafro BD

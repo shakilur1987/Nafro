@@ -1,14 +1,14 @@
 <?php
 /**
  * Order Confirmation & Success View
- * Shuddho Pure Food & Grocery E-Commerce Platform
+ * NafroBD E-Commerce Platform
  */
 use App\Services\SeoService;
 
-$siteName = SeoService::getSetting('site_name', 'Shuddho Bazar');
-$supportPhone = SeoService::getSetting('support_phone', '01700000000');
-$whatsappNumber = config('defaults.whatsapp_number', '8801700000000');
-$bkashNumber = config('defaults.bkash_personal_number', '01700000000');
+$siteName = SeoService::getSetting('site_name', 'Nafro BD');
+$supportPhone = SeoService::getSetting('support_phone', '01553-777879');
+$whatsappNumber = SeoService::getSetting('whatsapp_number', '8801553777879');
+$bkashNumber = SeoService::getSetting('bkash_personal_number', '01553777879');
 
 require __DIR__ . '/partials/header.php';
 ?>
@@ -466,6 +466,7 @@ require __DIR__ . '/partials/header.php';
     // Clear client-side cart upon landing on order success
     document.addEventListener('DOMContentLoaded', function() {
         try {
+            localStorage.removeItem('nafro_cart_v1');
             localStorage.removeItem('shuddho_cart_v1');
             const badges = document.querySelectorAll('.cart-badge');
             badges.forEach(b => b.innerText = '০');

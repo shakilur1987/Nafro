@@ -38,7 +38,7 @@ class SeoController
     {
         $payload = [
             // General Site SEO
-            'site_name' => trim($_POST['site_name'] ?? 'Shuddho Bazar'),
+            'site_name' => trim($_POST['site_name'] ?? 'Nafro BD'),
             'site_title' => trim($_POST['site_title'] ?? ''),
             'site_description' => trim($_POST['site_description'] ?? ''),
             'default_keywords' => trim($_POST['default_keywords'] ?? ''),

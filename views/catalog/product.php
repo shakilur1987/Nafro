@@ -699,8 +699,9 @@ $mainImage = !empty($product['thumbnail']['image_path'])
 
         if (cartBtn) {
             cartBtn.addEventListener('click', function() {
-                if (window.shuddhoAddToCart) {
-                    window.shuddhoAddToCart({
+                const addFn = window.nafroAddToCart || window.shuddhoAddToCart;
+                if (addFn) {
+                    addFn({
                         product_id: activeProductState.id,
                         variant_id: activeProductState.variantId,
                         quantity: activeProductState.quantity,

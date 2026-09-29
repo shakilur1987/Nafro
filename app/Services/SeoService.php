@@ -1,7 +1,7 @@
 <?php
 /**
  * Centralized SEO & Structured Data Service
- * Shuddho Pure Bangladeshi Food E-Commerce Platform
+ * NafroBD E-Commerce Platform
  * 
  * Provides:
  * - Dynamic Title & Meta Description generation with safe fallbacks
@@ -63,24 +63,24 @@ class SeoService
 
         // Seed default fallback values
         $defaults = [
-            'site_name' => 'Shuddho Bazar',
-            'site_title' => 'Shuddho Bazar | 100% Pure Food & Organic Grocery in Bangladesh',
-            'site_description' => 'Buy pure mustard oil, natural honey, cow ghee, dates & spices online in Bangladesh. Fast Cash on Delivery with guaranteed purity.',
-            'default_keywords' => 'mustard oil, pure ghee, natural honey, organic spices, dates, grocery online bangladesh, shuddho bazar',
-            'canonical_base_url' => '',
+            'site_name' => 'Nafro BD',
+            'site_title' => 'Nafro BD | Always Pure - Pure Food & Traditional Crafts in Bangladesh',
+            'site_description' => 'Buy pure cow ghee, cold-pressed mustard oil, authentic Khejur Jhola Gur, Ayesha herbal hair oil & hand-woven shawls online in Bangladesh from Nafro BD (nafrobd.com).',
+            'default_keywords' => 'nafro, nafro bd, nafro always pure, khati ghee, mustard oil, khejur gur, ayesha hair oil, woolen shawl, katan saree, bangladesh',
+            'canonical_base_url' => 'https://nafrobd.com',
             'default_robots_policy' => 'index, follow',
             'default_og_image' => '',
             'google_search_console_code' => '',
             'google_analytics_id' => '',
             'facebook_pixel_id' => '',
-            'organization_name' => 'Shuddho Bazar Bangladesh',
+            'organization_name' => 'Nafro BD (Always Pure)',
             'organization_logo' => '',
-            'support_phone' => '01700000000',
-            'support_email' => 'support@shuddhobazar.com',
-            'company_address' => 'House #12, Road #4, Dhanmondi, Dhaka-1205, Bangladesh',
-            'facebook_page_url' => 'https://facebook.com/shuddhobazarbd',
-            'instagram_url' => 'https://instagram.com/shuddhobazarbd',
-            'youtube_url' => 'https://youtube.com/@shuddhobazarbd',
+            'support_phone' => '01553-777879',
+            'support_email' => 'info.nafrobd@gmail.com',
+            'company_address' => 'Dhaka, Bangladesh (Home Delivery Across 64 Districts)',
+            'facebook_page_url' => 'https://facebook.com/nafrobd',
+            'instagram_url' => 'https://instagram.com/nafrobd',
+            'youtube_url' => 'https://youtube.com/@nafrobd',
         ];
 
         self::$settingsCache = $defaults;
@@ -155,7 +155,7 @@ class SeoService
      */
     public static function forProduct(array $product): array
     {
-        $siteName = self::getSetting('site_name', 'Shuddho Bazar');
+        $siteName = self::getSetting('site_name', 'Nafro BD');
         $brandName = !empty($product['brand_name']) ? $product['brand_name'] : $siteName;
         $categoryName = !empty($product['category_name']) ? $product['category_name'] : 'Organic Food';
 
@@ -238,7 +238,7 @@ class SeoService
      */
     public static function forCategory(array $category): array
     {
-        $siteName = self::getSetting('site_name', 'Shuddho Bazar');
+        $siteName = self::getSetting('site_name', 'Nafro BD');
 
         $title = !empty($category['meta_title'])
             ? trim($category['meta_title'])
@@ -295,7 +295,7 @@ class SeoService
      */
     public static function forBrand(array $brand): array
     {
-        $siteName = self::getSetting('site_name', 'Shuddho Bazar');
+        $siteName = self::getSetting('site_name', 'Nafro BD');
 
         $title = !empty($brand['meta_title'])
             ? trim($brand['meta_title'])
@@ -364,9 +364,9 @@ class SeoService
      */
     public static function forHome(): array
     {
-        $siteName = self::getSetting('site_name', 'Shuddho Bazar');
-        $siteTitle = self::getSetting('site_title', "{$siteName} | 100% Pure Food & Organic Grocery in Bangladesh");
-        $siteDescription = self::getSetting('site_description', 'Buy pure mustard oil, natural honey, cow ghee, dates & spices online in Bangladesh.');
+        $siteName = self::getSetting('site_name', 'Nafro BD');
+        $siteTitle = self::getSetting('site_title', "{$siteName} | Always Pure - Pure Food & Traditional Crafts in Bangladesh");
+        $siteDescription = self::getSetting('site_description', 'Buy pure cow ghee, mustard oil, date jaggery, Ayesha herbal hair oil & hand-woven shawls online in Bangladesh from Nafro BD.');
         $canonical = self::canonicalUrl('/');
         $ogImage = !empty(self::getSetting('default_og_image')) ? upload_url(self::getSetting('default_og_image')) : asset('images/og-default.jpg');
         $robots = self::getSetting('default_robots_policy', 'index, follow');
@@ -399,9 +399,9 @@ class SeoService
      */
     public static function forShop(array $filters = []): array
     {
-        $siteName = self::getSetting('site_name', 'Shuddho Bazar');
-        $siteTitle = "Shop 100% Pure Food & Organic Grocery Online | {$siteName}";
-        $siteDescription = "Browse authentic Bangladeshi mustard oil, Sundarban wild honey, cow ghee, dates and pure spices. High quality with Cash on Delivery across Bangladesh.";
+        $siteName = self::getSetting('site_name', 'Nafro BD');
+        $siteTitle = "Shop Pure Food & Traditional Crafts Online | {$siteName}";
+        $siteDescription = "Browse authentic pure cow ghee, cold-pressed mustard oil, date jaggery, herbal hair oil & hand-woven shawls. High quality with Cash on Delivery across Bangladesh.";
         $canonical = self::canonicalUrl('/shop');
         $ogImage = !empty(self::getSetting('default_og_image')) ? upload_url(self::getSetting('default_og_image')) : asset('images/og-default.jpg');
         $robots = self::getSetting('default_robots_policy', 'index, follow');
@@ -436,7 +436,7 @@ class SeoService
      */
     public static function forSearch(string $query): array
     {
-        $siteName = self::getSetting('site_name', 'Shuddho Bazar');
+        $siteName = self::getSetting('site_name', 'Nafro BD');
         $cleanQuery = trim($query);
         $title = !empty($cleanQuery) 
             ? "Search results for \"{$cleanQuery}\" | {$siteName}" 
@@ -538,7 +538,7 @@ class SeoService
     public static function buildOrganizationSchema(): array
     {
         $siteUrl = self::canonicalUrl('/');
-        $orgName = self::getSetting('organization_name', self::getSetting('site_name', 'Shuddho Bazar'));
+        $orgName = self::getSetting('organization_name', self::getSetting('site_name', 'Nafro BD'));
         $orgLogo = self::getSetting('organization_logo');
         $phone = self::getSetting('support_phone');
         $email = self::getSetting('support_email');
@@ -584,7 +584,7 @@ class SeoService
     public static function buildWebsiteSchema(): array
     {
         $siteUrl = self::canonicalUrl('/');
-        $siteName = self::getSetting('site_name', 'Shuddho Bazar');
+        $siteName = self::getSetting('site_name', 'Nafro BD');
 
         return [
             '@context' => 'https://schema.org',

@@ -1,13 +1,13 @@
 <?php
 /**
  * Customer One-Page Checkout View
- * Shuddho Pure Food & Grocery E-Commerce Platform
+ * NafroBD E-Commerce Platform
  */
 use App\Services\SeoService;
 
-$siteName = SeoService::getSetting('site_name', 'Shuddho Bazar');
-$supportPhone = SeoService::getSetting('support_phone', '01700000000');
-$bkashNumber = config('defaults.bkash_personal_number', '01700000000');
+$siteName = SeoService::getSetting('site_name', 'Nafro BD');
+$supportPhone = SeoService::getSetting('support_phone', '01553-777879');
+$bkashNumber = SeoService::getSetting('bkash_personal_number', '01553777879');
 
 $flashError = session_flash('error');
 $flashOld = session_flash('old') ?? [];
@@ -651,9 +651,14 @@ require __DIR__ . '/partials/header.php';
     function recalculateCartCheckout() {
         if (isBuyNow) return;
 
-        const cartKey = 'shuddho_cart_v1';
+        const cartKey = 'nafro_cart_v1';
         let rawItems = [];
         try {
+            const legacy = localStorage.getItem('shuddho_cart_v1');
+            if (legacy && !localStorage.getItem(cartKey)) {
+                localStorage.setItem(cartKey, legacy);
+                localStorage.removeItem('shuddho_cart_v1');
+            }
             rawItems = JSON.parse(localStorage.getItem(cartKey) || '[]');
         } catch(e) { rawItems = []; }
 
@@ -750,6 +755,7 @@ require __DIR__ . '/partials/header.php';
                 // If not buyNow, clear local cart upon successful submit
                 if (!isBuyNow) {
                     try {
+                        localStorage.removeItem('nafro_cart_v1');
                         localStorage.removeItem('shuddho_cart_v1');
                     } catch(err) {}
                 }

@@ -1,7 +1,7 @@
 <?php
 /**
  * Cart Controller
- * Shuddho Pure Food & Grocery E-Commerce Platform
+ * NafroBD E-Commerce Platform
  */
 
 namespace App\Controllers;
@@ -18,11 +18,11 @@ class CartController
     public function index(): void
     {
         $seo = [
-            'meta_title'       => 'আপনার শপিং কার্ট - ' . SeoService::getSetting('site_name', 'Shuddho Bazar'),
-            'meta_description' => 'আপনার পছন্দের খাঁটি খাবার ও মুদি পণ্যের শপিং কার্ট পর্যালোচনা করুন ও সহজে অর্ডার সম্পন্ন করুন।',
+            'meta_title'       => 'আপনার শপিং কার্ট - ' . SeoService::getSetting('site_name', 'Nafro BD'),
+            'meta_description' => 'আপনার পছন্দের খাঁটি খাবার ও ঐতিহ্যবাহী পণ্যের শপিং কার্ট পর্যালোচনা করুন ও সহজে অর্ডার সম্পন্ন করুন।',
             'canonical_url'    => base_url('/cart'),
-            'og_title'         => 'শপিং কার্ট | Shuddho Bazar',
-            'og_description'   => 'খাঁটি দেশি পণ্যের শপিং কার্ট',
+            'og_title'         => 'শপিং কার্ট | Nafro BD',
+            'og_description'   => 'খাঁটি দেশি খাদ্যপণ্য ও হস্তশিল্পের শপিং কার্ট',
             'og_image'         => asset('images/logo.png'),
             'noindex'          => true, // Prevent search engines from indexing user cart
         ];

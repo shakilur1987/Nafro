@@ -35,12 +35,12 @@ require dirname(__DIR__) . '/layouts/header.php';
                 <div class="form-grid-2">
                     <div class="form-group">
                         <label class="form-label" for="name">Brand Name *</label>
-                        <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Shuddho Farm Fresh" required autofocus>
+                        <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Nafro - Always Pure" required autofocus>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label" for="slug">URL Slug (Optional)</label>
-                        <input type="text" id="slug" name="slug" class="form-input" placeholder="e.g. shuddho-farm-fresh (auto-generated)">
+                        <input type="text" id="slug" name="slug" class="form-input" placeholder="e.g. nafro-always-pure (auto-generated)">
                     </div>
                 </div>
 

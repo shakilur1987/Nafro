@@ -220,7 +220,7 @@ class ErrorHandler
         </head>
         <body>
             <div class="error-card">
-                <span class="badge">Shuddho Bazar</span>
+                <span class="badge">NafroBD</span>
                 <h1><?= htmlspecialchars($title) ?></h1>
                 <p><?= htmlspecialchars($subtext) ?></p>
                 <a href="/" class="btn">Return to Homepage</a>

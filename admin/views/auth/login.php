@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login - <?= e(config('app_name', 'Shuddho Bazar')) ?></title>
+    <title>Admin Login - <?= e(config('app_name', 'NafroBD')) ?></title>
     <link rel="stylesheet" href="<?= asset('css/admin.css', true) ?>">
 </head>
 <body class="auth-body">
     <div class="auth-container">
         <div class="auth-card">
             <div class="auth-brand">
-                <div class="auth-logo-badge">SB</div>
+                <div class="auth-logo-badge">NF</div>
                 <h1 class="auth-title">Admin Authentication</h1>
-                <p class="auth-subtitle">Shuddho Food &amp; Grocery Management Portal</p>
+                <p class="auth-subtitle">NafroBD Management Portal</p>
             </div>
 
             <?php if (!empty($error)): ?>
@@ -48,7 +48,7 @@
                         class="form-input" 
                         required 
                         autofocus 
-                        placeholder="admin@shuddhobazar.com"
+                        placeholder="admin@nafrobd.com"
                         value="<?= e($_POST['username_or_email'] ?? '') ?>"
                     >
                 </div>

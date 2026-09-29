@@ -1,8 +1,8 @@
 <aside class="admin-sidebar" id="adminSidebar">
     <!-- Brand / Logo -->
     <div class="sidebar-header">
-        <div class="sidebar-logo">SB</div>
-        <div class="sidebar-title">Shuddho Admin</div>
+        <div class="sidebar-logo">NF</div>
+        <div class="sidebar-title">NafroBD Admin</div>
     </div>
 
     <!-- Navigation Menu -->

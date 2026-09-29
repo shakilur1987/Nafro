@@ -1,7 +1,7 @@
 <?php
 /**
  * Checkout & Quick Order Controller
- * Shuddho Pure Food & Grocery E-Commerce Platform
+ * NafroBD E-Commerce Platform
  */
 
 namespace App\Controllers;
@@ -20,11 +20,12 @@ class CheckoutController
      */
     public function index(): void
     {
+        $siteName = SeoService::getSetting('site_name', 'NafroBD');
         $seo = [
-            'meta_title'       => 'নিরাপদ চেকআউট - ' . SeoService::getSetting('site_name', 'Shuddho Bazar'),
+            'meta_title'       => 'নিরাপদ চেকআউট - ' . $siteName,
             'meta_description' => 'সহজে ও নিরাপদে ক্যাশ অন ডেলিভারিতে অর্ডার সম্পন্ন করুন।',
             'canonical_url'    => base_url('/checkout'),
-            'og_title'         => 'চেকআউট | Shuddho Bazar',
+            'og_title'         => 'চেকআউট | ' . $siteName,
             'og_description'   => 'খাঁটি ও স্বাস্থ্যকর খাবার কেনার এক-পাতার সহজ চেকআউট',
             'og_image'         => asset('images/logo.png'),
             'noindex'          => true,
@@ -69,18 +70,17 @@ class CheckoutController
 
         $data = is_array($jsonData) ? $jsonData : $_POST;
 
-        // CSRF verification for form submissions
-        if (!$isAjax || isset($data['_token'])) {
-            if (!verify_csrf_token($data['_token'] ?? null)) {
-                if ($isAjax) {
-                    json_response([
-                        'success' => false,
-                        'errors'  => ['নিরাপত্তা সেশন মেয়াদোত্তীর্ণ হয়েছে। দয়া করে পেজটি রিফ্রেশ করে পুনরায় চেষ্টা করুন। (CSRF expired)'],
-                    ], 419);
-                }
-                session_flash('error', 'নিরাপত্তা সেশন মেয়াদোত্তীর্ণ হয়েছে। পুনরায় চেষ্টা করুন।');
-                redirect('/checkout');
+        // CSRF verification for state-changing requests
+        $csrfToken = $data['_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? null;
+        if (!verify_csrf_token($csrfToken)) {
+            if ($isAjax) {
+                json_response([
+                    'success' => false,
+                    'errors'  => ['নিরাপত্তা সেশন মেয়াদোত্তীর্ণ হয়েছে। দয়া করে পেজটি রিফ্রেশ করে পুনরায় চেষ্টা করুন। (CSRF expired)'],
+                ], 419);
             }
+            session_flash('error', 'নিরাপত্তা সেশন মেয়াদোত্তীর্ণ হয়েছে। পেজটি রিফ্রেশ করে পুনরায় চেষ্টা করুন।');
+            redirect('/checkout');
         }
 
         $customerDetails = [
@@ -90,6 +90,7 @@ class CheckoutController
             'delivery_zone'    => $data['delivery_zone'] ?? 'inside_dhaka',
             'division'         => $data['division'] ?? 'Dhaka',
             'district'         => $data['district'] ?? 'Dhaka City',
+            'upazila'          => $data['upazila'] ?? null,
             'customer_email'   => $data['customer_email'] ?? null,
             'payment_method'   => $data['payment_method'] ?? 'cod',
             'customer_notes'   => $data['customer_notes'] ?? null,
@@ -131,13 +132,14 @@ class CheckoutController
             redirect('/checkout');
         }
 
-        // Success: redirect to confirmation
-        $successUrl = base_url('/order-success/' . urlencode($result['order_number']));
+        // Success: redirect using secure cryptographic order token
+        $successUrl = base_url('/order-success/' . urlencode($result['order_token']));
 
         if ($isAjax) {
             json_response([
                 'success'      => true,
                 'order_number' => $result['order_number'],
+                'order_token'  => $result['order_token'],
                 'order_id'     => $result['order_id'],
                 'total_amount' => $result['total_amount'],
                 'redirect_url' => $successUrl,
@@ -148,7 +150,7 @@ class CheckoutController
     }
 
     /**
-     * API: 1-Click Quick Order
+     * API: 1-Click Instant Quick Order
      * POST /api/quick-order
      */
     public function quickOrder(): void
@@ -160,11 +162,24 @@ class CheckoutController
             $data = $_POST;
         }
 
+        // Verify CSRF token
+        $csrfToken = $data['_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? null;
+        if (!verify_csrf_token($csrfToken)) {
+            json_response([
+                'success' => false,
+                'errors'  => ['নিরাপত্তা সেশন মেয়াদোত্তীর্ণ হয়েছে। দয়া করে পেজটি রিফ্রেশ করে পুনরায় চেষ্টা করুন। (CSRF expired)'],
+            ], 419);
+        }
+
         $customerDetails = [
             'customer_name'    => $data['customer_name'] ?? '',
             'customer_phone'   => $data['customer_phone'] ?? '',
             'delivery_address' => $data['delivery_address'] ?? '',
             'delivery_zone'    => $data['delivery_zone'] ?? 'inside_dhaka',
+            'division'         => $data['division'] ?? 'Dhaka',
+            'district'         => $data['district'] ?? 'Dhaka City',
+            'upazila'          => $data['upazila'] ?? null,
+            'customer_email'   => $data['customer_email'] ?? null,
             'payment_method'   => $data['payment_method'] ?? 'cod',
             'customer_notes'   => $data['customer_notes'] ?? null,
         ];
@@ -197,11 +212,12 @@ class CheckoutController
             ], 422);
         }
 
-        $successUrl = base_url('/order-success/' . urlencode($result['order_number']));
+        $successUrl = base_url('/order-success/' . urlencode($result['order_token']));
 
         json_response([
             'success'      => true,
             'order_number' => $result['order_number'],
+            'order_token'  => $result['order_token'],
             'order_id'     => $result['order_id'],
             'total_amount' => $result['total_amount'],
             'redirect_url' => $successUrl,
@@ -209,29 +225,40 @@ class CheckoutController
     }
 
     /**
-     * Order Confirmation Page
-     * GET /order-success/{order_number}
+     * Order Confirmation Page (Protected with Cryptographic Order Token)
+     * GET /order-success/{order_token}
      */
     public function success(array $params = []): void
     {
-        $orderNumber = $params['order_number'] ?? $_GET['order'] ?? '';
+        $token = $params['order_token'] ?? $params['token'] ?? $_GET['token'] ?? $_GET['order'] ?? '';
 
-        if (empty($orderNumber)) {
+        if (empty($token)) {
             redirect('/');
         }
 
-        $order = Order::findByOrderNumber($orderNumber);
+        // Primary lookup by secure 64-char token
+        $order = Order::findByToken($token);
+
+        // Fallback lookup by order number (for backwards compatibility if queried)
+        if (!$order) {
+            $order = Order::findByOrderNumber($token);
+        }
 
         if (!$order) {
             http_response_code(404);
-            echo "<h1>অর্ডার পাওয়া যায়নি</h1><p>অর্ডার নম্বর <code>" . e($orderNumber) . "</code> সংক্রান্ত কোনো তথ্য খুঁজে পাওয়া যায়নি।</p><p><a href='" . base_url('/') . "'>হোমপেজে ফিরে যান</a></p>";
+            $siteName = SeoService::getSetting('site_name', 'NafroBD');
+            $seo = [
+                'meta_title' => 'অর্ডার পাওয়া যায়নি (404) - ' . $siteName,
+                'noindex'    => true,
+            ];
+            require dirname(__DIR__, 2) . '/views/catalog/404.php';
             return;
         }
 
         $seo = [
             'meta_title'       => 'অর্ডার সফলভাবে সম্পন্ন হয়েছে - ' . e($order['order_number']),
             'meta_description' => 'আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে। ধন্যবাদ!',
-            'canonical_url'    => base_url('/order-success/' . urlencode($order['order_number'])),
+            'canonical_url'    => base_url('/order-success/' . urlencode($order['order_token'] ?? $order['order_number'])),
             'noindex'          => true,
         ];
 

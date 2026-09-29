@@ -475,17 +475,22 @@ $companyAddress = SeoService::getSetting('company_address', 'Dhaka, Bangladesh (
             if (overlay) overlay.addEventListener('click', () => toggleDrawer(false));
 
             // Global Cart Management & Badge Sync
-            const CART_STORAGE_KEY = 'shuddho_cart_v1';
+            const CART_STORAGE_KEY = 'nafro_cart_v1';
 
-            window.shuddhoUpdateBadge = function() {
+            window.nafroUpdateBadge = function() {
                 try {
+                    const legacy = localStorage.getItem('shuddho_cart_v1');
+                    if (legacy && !localStorage.getItem(CART_STORAGE_KEY)) {
+                        localStorage.setItem(CART_STORAGE_KEY, legacy);
+                        localStorage.removeItem('shuddho_cart_v1');
+                    }
                     const items = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
                     const count = items.reduce((acc, it) => acc + (parseInt(it.quantity) || 1), 0);
                     document.querySelectorAll('.cart-badge').forEach(b => b.innerText = count.toString());
                 } catch(e) {}
             };
 
-            window.shuddhoAddToCart = function(item) {
+            window.nafroAddToCart = function(item) {
                 try {
                     let items = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
                     const existing = items.find(it => it.product_id == item.product_id && it.variant_id == item.variant_id);
@@ -500,12 +505,15 @@ $companyAddress = SeoService::getSetting('company_address', 'Dhaka, Bangladesh (
                         });
                     }
                     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
-                    window.shuddhoUpdateBadge();
+                    window.nafroUpdateBadge();
                     window.showCartToast(item.name || 'পণ্য');
                 } catch(e) {
                     console.error('Error adding to cart:', e);
                 }
             };
+
+            window.shuddhoAddToCart = window.nafroAddToCart;
+            window.shuddhoUpdateBadge = window.nafroUpdateBadge;
 
             window.showCartToast = function(name) {
                 const toast = document.getElementById('cartToast');

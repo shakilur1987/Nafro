@@ -53,7 +53,7 @@ require dirname(__DIR__) . '/layouts/header.php';
                         <div class="form-grid-2">
                             <div class="form-group">
                                 <label class="form-label" for="site_name">Brand / Site Name *</label>
-                                <input type="text" id="site_name" name="site_name" value="<?= e($settings['site_name'] ?? 'Shuddho Bazar') ?>" class="form-input" required>
+                                <input type="text" id="site_name" name="site_name" value="<?= e($settings['site_name'] ?? 'Nafro BD') ?>" class="form-input" required>
                                 <span class="form-hint">Used as suffix in page titles and Open Graph</span>
                             </div>
 
@@ -221,20 +221,20 @@ require dirname(__DIR__) . '/layouts/header.php';
                         <div style="background: #ffffff; color: #202124; padding: 16px; border-radius: 8px; border: 1px solid #dfe1e5; font-family: arial, sans-serif;">
                             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
                                 <div style="width: 18px; height: 18px; border-radius: 50%; background: #15803d; color: white; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold;">
-                                    SB
+                                    NF
                                 </div>
                                 <div style="font-size: 12px; color: #202124; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                                    <span id="previewSiteName"><?= e($settings['site_name'] ?? 'Shuddho Bazar') ?></span>
-                                    <span style="color: #5f6368; font-size: 11px; margin-left: 4px;" id="previewUrl">https://yourdomain.com</span>
+                                    <span id="previewSiteName"><?= e($settings['site_name'] ?? 'Nafro BD') ?></span>
+                                    <span style="color: #5f6368; font-size: 11px; margin-left: 4px;" id="previewUrl">https://nafrobd.com</span>
                                 </div>
                             </div>
 
                             <h3 id="previewTitle" style="color: #1a0dab; font-size: 18px; line-height: 1.3; margin: 4px 0 6px; font-weight: 400; cursor: pointer;">
-                                <?= e($settings['site_title'] ?? 'Shuddho Bazar | 100% Pure Food & Organic Grocery') ?>
+                                <?= e($settings['site_title'] ?? 'Nafro BD | Always Pure - Pure Food & Traditional Crafts') ?>
                             </h3>
 
                             <p id="previewDesc" style="color: #4d5156; font-size: 13px; line-height: 1.4; margin: 0;">
-                                <?= e($settings['site_description'] ?? 'Buy pure mustard oil, natural honey, cow ghee, dates & spices online in Bangladesh.') ?>
+                                <?= e($settings['site_description'] ?? 'Buy pure cow ghee, mustard oil, date jaggery, herbal hair oil & hand-woven shawls online from Nafro BD.') ?>
                             </p>
                         </div>
 
@@ -279,25 +279,25 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function updatePreview() {
         if (titleInput && previewTitle) {
-            previewTitle.textContent = titleInput.value || 'Shuddho Bazar | Pure Food E-Commerce';
+            previewTitle.textContent = titleInput.value || 'Nafro BD | Always Pure';
             const len = titleInput.value.length;
             titleCounter.textContent = len + ' / 60 chars';
             titleCounter.style.color = (len > 60) ? '#f87171' : 'var(--text-dim)';
         }
 
         if (descInput && previewDesc) {
-            previewDesc.textContent = descInput.value || 'Buy pure organic grocery products in Bangladesh.';
+            previewDesc.textContent = descInput.value || 'Buy authentic pure food & craft products in Bangladesh from Nafro BD.';
             const len = descInput.value.length;
             descCounter.textContent = len + ' / 160 chars';
             descCounter.style.color = (len > 160) ? '#f87171' : 'var(--text-dim)';
         }
 
         if (nameInput && previewSiteName) {
-            previewSiteName.textContent = nameInput.value || 'Shuddho Bazar';
+            previewSiteName.textContent = nameInput.value || 'Nafro BD';
         }
 
         if (urlInput && previewUrl) {
-            previewUrl.textContent = urlInput.value || 'https://yourdomain.com';
+            previewUrl.textContent = urlInput.value || 'https://nafrobd.com';
         }
     }
 

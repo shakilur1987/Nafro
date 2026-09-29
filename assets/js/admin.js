@@ -1,5 +1,5 @@
 /**
- * Shuddho Bazar Admin Panel JavaScript
+ * NafroBD Admin Panel JavaScript
  * Lightweight, vanilla JS without any external dependencies
  */
 
